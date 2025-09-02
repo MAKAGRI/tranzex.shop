@@ -1,182 +1,282 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PAT Cargo VAD LLC</title>
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f4f4f4;
-            color: #333;
-        }
-        nav {
-            background: #000;
-            color: #fff;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 30px;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        nav .logo {
-            font-size: 24px;
-            font-weight: bold;
-        }
-        nav ul {
-            list-style: none;
-            display: flex;
-            margin: 0;
-            padding: 0;
-        }
-        nav ul li {
-            margin: 0 15px;
-        }
-        nav ul li a {
-            color: #fff;
-            text-decoration: none;
-            font-size: 16px;
-        }
-        .hero {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            padding: 80px 20px;
-            background: #111;
-            color: #fff;
-            min-height: 100vh;
-            animation: fadeIn 2s ease-in-out;
-        }
-        .hero-text {
-            max-width: 500px;
-            padding: 20px;
-            animation: slideInLeft 1.5s ease;
-        }
-        .hero-text h1 {
-            font-size: 48px;
-            margin-bottom: 20px;
-        }
-        .hero-text p {
-            font-size: 18px;
-            line-height: 1.6;
-        }
-        .hero-img img {
-            max-width: 400px;
-            width: 100%;
-            border-radius: 10px;
-            animation: slideInRight 1.5s ease;
-        }
-        .section {
-            padding: 60px 20px;
-            text-align: center;
-            max-width: 900px;
-            margin: 0 auto;
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 1s ease;
-        }
-        .section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .section h2 {
-            font-size: 32px;
-            margin-bottom: 20px;
-        }
-        .section p {
-            font-size: 18px;
-            line-height: 1.8;
-            color: #555;
-        }
-        .contact {
-            background: #e9e9e9;
-            padding: 60px 20px;
-        }
-        footer {
-            background: #000;
-            color: #fff;
-            text-align: center;
-            padding: 20px;
-            font-size: 14px;
-        }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TREVEL — Traveler Accommodation</title>
+  <meta name="description" content="TREVEL — traveler accommodation in Bretagne, France. Contact admin@tranzex.shop, +33 7 45 39 68 05." />
+  <style>
+    :root{
+      --ink:#0a1526;          /* deep navy */
+      --sea:#0f2746;
+      --sky:#123a63;
+      --teal:#06b6d4;         /* accent */
+      --aqua:#67e8f9;
+      --text:#f4f8ff;
+      --muted:#c7d4ea;
+      --ring:rgba(6,182,212,.28);
+      --max:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--ink); color:var(--text); line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:24px}
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        @keyframes slideInLeft {
-            from { transform: translateX(-50px); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-        @keyframes slideInRight {
-            from { transform: translateX(50px); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-    </style>
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      background:rgba(7,18,35,.7); backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav-wrap{display:flex; align-items:center; justify-content:space-between}
+    .brand{
+      font-weight:900; letter-spacing:.4px;
+      background:linear-gradient(120deg,var(--aqua),var(--teal));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .menu{display:flex; gap:18px}
+    .menu a{opacity:.9} .menu a:hover{opacity:1}
+
+    /* HERO (animated) */
+    .hero{
+      position:relative; min-height:88vh; display:flex; align-items:center; justify-content:center; text-align:center;
+      background:linear-gradient(120deg,var(--sea),var(--sky));
+      overflow:hidden;
+    }
+    .gridfx{
+      position:absolute; inset:-50%;
+      background:
+        radial-gradient(circle, rgba(255,255,255,.14) 9%, transparent 20%) 0 0/220px 220px,
+        radial-gradient(circle, rgba(255,255,255,.09) 9%, transparent 20%) 110px 110px/220px 220px;
+      animation:spin 22s linear infinite; filter:blur(1px);
+    }
+    @keyframes spin{from{transform:rotate(0)} to{transform:rotate(360deg)}}
+    .glow{
+      position:absolute; width:1200px; height:1200px; border-radius:50%;
+      background:radial-gradient(closest-side, rgba(6,182,212,.20), transparent 65%);
+      filter: blur(28px);
+    }
+    .hero-content{position:relative; z-index:2; padding:0 18px; max-width:900px}
+    .title{
+      font-size:clamp(32px,6vw,64px); font-weight:900; margin:0 0 10px;
+      text-shadow:0 2px 14px rgba(0,0,0,.55);
+      animation:glow 2.1s ease-in-out infinite alternate;
+    }
+    @keyframes glow{
+      from{ text-shadow:0 2px 10px rgba(0,0,0,.45), 0 0 6px rgba(103,232,249,.25)}
+      to{   text-shadow:0 2px 18px rgba(0,0,0,.65), 0 0 22px rgba(6,182,212,.45)}
+    }
+    .subtitle{opacity:.95; font-size:clamp(14px,2.2vw,18px); margin:0 0 18px}
+    .tags{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:18px}
+    .tag{
+      font-size:12px; font-weight:800; letter-spacing:.2px; color:#03101d;
+      padding:6px 10px; border-radius:999px; background:linear-gradient(120deg,var(--aqua),var(--teal));
+    }
+    .cta-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+    .btn{
+      display:inline-block; padding:12px 20px; border-radius:14px; font-weight:800;
+      box-shadow:0 14px 32px var(--ring); transition:transform .2s ease, filter .2s ease;
+    }
+    .btn-primary{background:#fff; color:#0b172b}
+    .btn-primary:hover{transform:translateY(-2px); filter:brightness(1.03)}
+    .btn-ghost{background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.25)}
+    .btn-ghost:hover{transform:translateY(-2px)}
+
+    /* SECTIONS */
+    section{padding:68px 0}
+    .section-title{
+      font-size:28px; font-weight:900; margin:0 0 8px;
+      background:linear-gradient(120deg,var(--aqua),var(--teal));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .muted{color:var(--muted)}
+
+    /* GALLERY */
+    .gallery{display:grid; gap:18px; grid-template-columns:repeat(2,1fr)}
+    .shot{position:relative; overflow:hidden; border-radius:16px; background:#000}
+    .shot img{width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.02); transition:transform .45s ease, filter .45s ease}
+    .shot:hover img{transform:scale(1.07)}
+
+    /* FEATURES */
+    .features{background:#0c1c35}
+    .features-list{display:grid; gap:14px; max-width:900px; margin:18px auto 0}
+    .feature{
+      background:#0f2546; border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:14px 16px;
+      display:flex; gap:10px; align-items:flex-start; box-shadow:0 10px 24px rgba(0,0,0,.45);
+      transform:translateY(10px); opacity:0; transition:transform .6s ease, opacity .6s ease; color:#eaf2ff;
+    }
+    .feature.show{transform:none; opacity:1}
+    .dot{flex:0 0 10px; height:10px; border-radius:50%; background:var(--teal); margin-top:7px}
+
+    /* COMING SOON */
+    .coming{background:#0b1a31; text-align:center; border-top:1px solid rgba(255,255,255,.08); border-bottom:1px solid rgba(255,255,255,.08)}
+    .badge{display:inline-block; padding:6px 10px; border-radius:999px; font-size:12px; font-weight:800; background:rgba(6,182,212,.16); color:#c9f4ff; border:1px solid rgba(6,182,212,.35)}
+    .marquee{margin-top:14px; white-space:nowrap; overflow:hidden; mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)}
+    .marquee span{display:inline-block; padding:8px 14px; margin-right:16px; border-radius:999px; border:1px dashed rgba(6,182,212,.35); color:#99f6fc; background:rgba(6,182,212,.08); animation:slide 18s linear infinite}
+    @keyframes slide{from{transform:translateX(0)} to{transform:translateX(-50%)}}
+
+    /* CONTACT */
+    .contact-grid{display:grid; gap:18px; grid-template-columns:1.1fr .9fr}
+    .card{background:#0f2546; border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:18px}
+    .list{list-style:none; padding:0; margin:0}
+    .list li{padding:8px 0; border-bottom:1px dashed rgba(255,255,255,.14)}
+    .btn-send{
+      display:inline-block; margin-top:10px; padding:12px 16px; border-radius:12px; font-weight:800;
+      background:linear-gradient(120deg,var(--aqua),var(--teal)); color:#06121f; border:0;
+      box-shadow:0 12px 28px var(--ring); cursor:pointer; transition:transform .18s ease, filter .18s ease;
+    }
+    .btn-send:hover{transform:translateY(-2px)}
+    input, textarea{
+      width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.18); outline:none;
+      background:#0b172b; color:#fff; font-size:16px; transition:border .15s ease, box-shadow .15s ease
+    }
+    input:focus, textarea:focus{border-color:rgba(6,182,212,.55); box-shadow:0 0 0 4px rgba(6,182,212,.18)}
+    textarea{min-height:120px; resize:vertical}
+    iframe{width:100%; height:360px; border:0; border-radius:14px}
+
+    /* FOOTER */
+    footer{padding:28px 0; text-align:center; color:#b9c7df; border-top:1px solid rgba(255,255,255,.08)}
+
+    /* Reveal */
+    .reveal{opacity:0; transform:translateY(16px); transition:opacity .7s ease, transform .7s ease}
+    .reveal.show{opacity:1; transform:none}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .gallery{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .menu{display:none}
+    }
+  </style>
 </head>
 <body>
 
-    <nav>
-        <div class="logo">PAT Cargo VAD LLC</div>
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
+  <!-- NAV -->
+  <div class="nav" role="navigation" aria-label="Primary">
+    <div class="container nav-wrap">
+      <div class="brand">TREVEL</div>
+      <nav class="menu">
+        <a href="#gallery">Gallery</a>
+        <a href="#features">Features</a>
+        <a href="#coming">Coming</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero" role="banner">
+    <div class="gridfx" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="tags">
+        <span class="tag">Traveler Accommodation</span>
+        <span class="tag">Hotels • Motels • Stays</span>
+      </div>
+      <h1 class="title">Rest Well by the Coast of Bretagne</h1>
+      <p class="subtitle">Comfortable rooms, friendly service, and easy access to the sea.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Contact Us</a>
+        <a class="btn btn-ghost" href="mailto:admin@tranzex.shop">admin@tranzex.shop</a>
+        <a class="btn btn-ghost" href="tel:+33745396805">+33 7 45 39 68 05</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="container">
+    <h2 class="section-title reveal">Gallery</h2>
+    <p class="muted reveal">A glimpse of our atmosphere and surroundings.</p>
+    <div class="gallery" style="margin-top:18px">
+      <figure class="shot reveal">
+        <img src="https://avatars.mds.yandex.net/i?id=e3c7a386c35839422e0c5ebfa887618e-5236780-images-thumbs&n=13" alt="Coastal view">
+      </figure>
+      <figure class="shot reveal">
+        <img src="https://avatars.mds.yandex.net/i?id=ded7bb1fe3042790e2752ce7a09f6c616e4bb019-11959565-images-thumbs&n=13" alt="Room interior">
+      </figure>
+      <figure class="shot reveal">
+        <img src="https://avatars.mds.yandex.net/i?id=17b51e00aab457b22da624b5354bc588366c600a-5580236-images-thumbs&n=13" alt="Lobby & reception">
+      </figure>
+      <figure class="shot reveal">
+        <img src="https://avatars.mds.yandex.net/i?id=62de5f354f8d2f722c9ab52f10e0ab02233c95ec-5136262-images-thumbs&n=13" alt="Dining area">
+      </figure>
+      <figure class="shot reveal">
+        <img src="https://avatars.mds.yandex.net/i?id=9b90e57d6134dfe72a64b8b0b70f9e6f96b35ae7-4055806-images-thumbs&n=13" alt="Night façade">
+      </figure>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="features">
+    <div class="container">
+      <h2 class="section-title reveal">Why Stay with TREVEL?</h2>
+      <p class="muted reveal">Five comforts to make your trip easy.</p>
+      <div class="features-list">
+        <div class="feature reveal"><span class="dot"></span> Cozy rooms with fresh linens and coastal-inspired decor.</div>
+        <div class="feature reveal"><span class="dot"></span> Walkable access to beaches, cafés, and local attractions.</div>
+        <div class="feature reveal"><span class="dot"></span> Flexible check-in/out and friendly multilingual staff.</div>
+        <div class="feature reveal"><span class="dot"></span> Free Wi-Fi and light breakfast options.</div>
+        <div class="feature reveal"><span class="dot"></span> Secure booking & transparent pricing—no surprises.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMING SOON -->
+  <section id="coming" class="coming">
+    <div class="container" style="text-align:center">
+      <span class="badge">🛎️ Coming Soon</span>
+      <h3 class="reveal" style="margin:10px 0 6px">Online reservations, offers & travel tips</h3>
+      <div class="marquee" aria-hidden="true">
+        <span>Sea View Rooms</span>
+        <span>Family Suites</span>
+        <span>Weekend Deals</span>
+        <span>Local Guides</span>
+        <span>Events</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="container">
+    <h2 class="section-title reveal">Contact</h2>
+    <div class="contact-grid" style="margin-top:12px">
+      <div class="card reveal">
+        <ul class="list">
+          <li><strong>Hotel:</strong> TREVEL</li>
+          <li><strong>Email:</strong> <a href="mailto:admin@tranzex.shop">admin@tranzex.shop</a></li>
+          <li><strong>Phone:</strong> <a href="tel:+33745396805">+33 7 45 39 68 05</a></li>
+          <li><strong>Address:</strong> 365 RTE DE KERSAUZON MOGUERIEC, 29250 SIBIRIL, Bretagne, France</li>
         </ul>
-    </nav>
-
-    <div class="hero" id="home">
-        <div class="hero-text">
-            <h1>PAT Cargo VAD LLC</h1>
-            <p>Your trusted partner in transportation and warehousing. We provide reliable cargo services and storage solutions to meet your business needs with efficiency and care.</p>
-        </div>
-        <div class="hero-img">
-            <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=934&q=80" alt="Cargo Services">
-        </div>
+        <button class="btn-send" onclick="window.location.href='mailto:admin@tranzex.shop'">Send Email</button>
+      </div>
+      <div class="card reveal">
+        <iframe
+          src="https://www.google.com/maps?q=365+RTE+DE+KERSAUZON+MOGUERIEC,+29250+SIBIRIL,+France&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Map to TREVEL">
+        </iframe>
+      </div>
     </div>
+  </section>
 
-    <div class="section" id="about">
-        <h2>About Us</h2>
-        <p>PAT Cargo VAD LLC is a Domestic LLC based in Arizona, offering specialized services in transportation and warehousing. With a focus on reliability and customer satisfaction, we have been serving businesses since 2021.</p>
-        <p><strong>Registered Address:</strong><br>
-        2902 W Sweetwater Ave, Apt 2190, Phoenix, AZ 85029, United States</p>
-    </div>
+  <footer>
+    <div class="container">© <span id="year"></span> TREVEL — All rights reserved.</div>
+  </footer>
 
-    <div class="section contact" id="contact">
-        <h2>Contact Us</h2>
-        <p><strong>Email:</strong> <a href="mailto:contact@patcargovadllc.click">contact@patcargovadllc.click</a></p>
-        <p><strong>Agent Address:</strong><br>
-        2902 W Sweetwater Ave, Apt 2190, Phoenix, AZ 85029, United States</p>
-    </div>
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-    <footer>
-        &copy; 2025 PAT Cargo VAD LLC. All rights reserved.
-    </footer>
-
-    <script>
-        // Intersection Observer for fade-in effect
-        const sections = document.querySelectorAll('.section');
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, {
-            threshold: 0.1
-        });
-
-        sections.forEach(section => {
-            observer.observe(section);
-        });
-    </script>
-
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+      });
+    }, {threshold:.15});
+    document.querySelectorAll('.reveal, .feature').forEach(el=>io.observe(el));
+  </script>
 </body>
 </html>
